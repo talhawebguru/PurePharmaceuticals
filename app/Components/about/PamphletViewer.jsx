@@ -12,35 +12,30 @@ import {
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
-  FaInfoCircle,
   FaArrowRight,
 } from "react-icons/fa";
 
 /**
  * PAMPHLET CONFIGURATION
  * ---------------------------------------------------------------------------
- * When the official Company Profile pamphlet is ready:
+ * To update the Company Profile pamphlet in the future:
  *
- * Option A — PDF pamphlet (Recommended):
- *   1. Replace `public/documents/company-profile-pamphlet.pdf` with your real
- *      PDF file (keeping the exact same filename).
- *   2. Change `isPlaceholder` below from `true` to `false`.
+ * Option A — PDF pamphlet (Current):
+ *   1. Replace `public/documents/company-profile-pamphlet.pdf` with the new PDF.
+ *   2. Bump the `?v=` version query in `pdfUrl` below to bust browser caches.
  *
  * Option B — Image pamphlet (e.g., front & back JPG/PNG/WebP pages):
  *   1. Put your pamphlet image(s) inside `public/documents/`.
- *   2. Change `type` to `"images"`.
- *   3. Add each image path to `imagePages` below.
- *   4. Change `isPlaceholder` below from `true` to `false`.
+ *   2. Change `type` to `"images"` and list the paths in `imagePages`.
  */
 const PAMPHLET_CONFIG = {
   type: "pdf", // "pdf" | "images"
-  pdfUrl: "/documents/company-profile-pamphlet.pdf",
+  pdfUrl: "/documents/company-profile-pamphlet.pdf?v=2",
   downloadFileName: "Pure-Pharmaceuticals-Company-Profile.pdf",
+  pageCountLabel: "PDF · 32 Pages",
   imagePages: [
     // { src: "/documents/pamphlet-page-1.jpg", alt: "Pure Pharmaceuticals Company Profile - Page 1" },
-    // { src: "/documents/pamphlet-page-2.jpg", alt: "Pure Pharmaceuticals Company Profile - Page 2" },
   ],
-  isPlaceholder: true,
 };
 
 const PamphletViewer = () => {
@@ -147,24 +142,6 @@ const PamphletViewer = () => {
           </div>
         </motion.div>
 
-        {/* Temporary Placeholder Banner (automatically hidden when isPlaceholder is false) */}
-        {PAMPHLET_CONFIG.isPlaceholder && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-6 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900"
-          >
-            <FaInfoCircle className="mt-0.5 shrink-0 text-amber-600" />
-            <p className="text-sm font-secondary leading-relaxed">
-              <strong className="font-semibold">Preview Placeholder:</strong>{" "}
-              You are currently viewing a temporary sample pamphlet. The
-              official Pure Pharmaceuticals company profile pamphlet will be
-              uploaded to this link shortly.
-            </p>
-          </motion.div>
-        )}
-
         {/* Mobile Tip for PDF Viewing */}
         {isPdf && (
           <div className="mt-4 md:hidden rounded-lg bg-secondary/70 border border-primary/15 px-4 py-2.5 text-xs font-secondary text-primary">
@@ -189,7 +166,7 @@ const PamphletViewer = () => {
                 Pure Pharmaceuticals — Company Profile
               </span>
               <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-primary/10 text-primary text-xs font-semibold font-primary uppercase">
-                {isPdf ? "PDF" : "Brochure"}
+                {isPdf ? PAMPHLET_CONFIG.pageCountLabel : "Brochure"}
               </span>
             </div>
 
